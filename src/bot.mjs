@@ -33,8 +33,6 @@ const editQuestion = new StatelessQuestion('edit', async (ctx, additionalState) 
         )
         
         await ctx.api.editMessageText(
-            undefined,
-            undefined,
             newText,
             {
                 inline_message_id: inlineMessageId,
@@ -59,6 +57,15 @@ bot.command('start', async (ctx) => {
     if (startParam && startParam.startsWith('edit_')) {
         const inlineMessageId = startParam.substring(5)
         
+        // Check if this is a pending message (before chosen_inline_result was received)
+        if (inlineMessageId === 'pending') {
+            await ctx.reply(
+                '⏳ Please wait a moment and try clicking the Edit button again.\n\n' +
+                'The message is still being processed.'
+            )
+            return
+        }
+        
         // Ask the user for new text using stateless question
         await editQuestion.replyWithMarkdown(
             ctx,
@@ -78,8 +85,8 @@ bot.command('start', async (ctx) => {
 bot.on('inline_query', async (ctx) => {
     const query = ctx.inlineQuery.query || 'Hello! Click Edit to change this message.'
     
-    // Create a unique ID for this result
-    const resultId = Date.now().toString()
+    // Create a unique ID for this result using crypto
+    const resultId = crypto.randomUUID()
     
     // Prepare the inline query result
     const result = {
@@ -92,7 +99,7 @@ bot.on('inline_query', async (ctx) => {
         },
         reply_markup: new InlineKeyboard().url(
             'Edit',
-            `https://t.me/${ctx.me.username}?start=edit_{{INLINE_MESSAGE_ID}}`
+            `https://t.me/${ctx.me.username}?start=edit_pending`
         )
     }
     
@@ -104,7 +111,6 @@ bot.on('inline_query', async (ctx) => {
 // Handle chosen inline result to get the inline_message_id
 bot.on('chosen_inline_result', async (ctx) => {
     const inlineMessageId = ctx.chosenInlineResult.inline_message_id
-    const resultId = ctx.chosenInlineResult.result_id
     
     // Update the inline keyboard with the actual inline_message_id
     if (inlineMessageId) {
@@ -115,8 +121,6 @@ bot.on('chosen_inline_result', async (ctx) => {
             )
             
             await ctx.api.editMessageReplyMarkup(
-                undefined,
-                undefined,
                 {
                     inline_message_id: inlineMessageId,
                     reply_markup: keyboard

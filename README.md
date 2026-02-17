@@ -57,7 +57,6 @@ and [connect the repository to your project on Vercel](https://vercel.com/new).
 
 Before deploying, make sure to:
 1. Enable **Inline Mode** for your bot via [@BotFather](https://t.me/botfather) using the `/setinline` command
-2. Enable **Inline Feedback** using `/setinlinefeedback` to receive chosen inline results (required for the edit button to work)
 
 When
 you [push a commit to a GitHub repository](https://vercel.com/docs/deployments/git/vercel-for-github#a-deployment-for-each-push),
