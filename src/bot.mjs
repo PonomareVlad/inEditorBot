@@ -32,13 +32,11 @@ const editQuestion = new StatelessQuestion('edit', async (ctx, additionalState) 
             `https://t.me/${ctx.me.username}?start=edit_${inlineMessageId}`
         )
         
-        await ctx.api.editMessageText(
-            inlineMessageId,
-            newText,
-            {
-                reply_markup: keyboard
-            }
-        )
+        await ctx.api.raw.editMessageText({
+            inline_message_id: inlineMessageId,
+            text: newText,
+            reply_markup: keyboard
+        })
         
         await ctx.reply('✅ Message updated successfully!')
     } catch (error) {
@@ -120,10 +118,10 @@ bot.on('chosen_inline_result', async (ctx) => {
                 `https://t.me/${ctx.me.username}?start=edit_${inlineMessageId}`
             )
             
-            await ctx.api.editMessageReplyMarkup(
-                inlineMessageId,
-                keyboard
-            )
+            await ctx.api.raw.editMessageReplyMarkup({
+                inline_message_id: inlineMessageId,
+                reply_markup: keyboard
+            })
         } catch (error) {
             console.error('Error updating inline message keyboard:', error)
         }
