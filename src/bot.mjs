@@ -29,7 +29,7 @@ const editQuestion = new StatelessQuestion('edit', async (ctx, additionalState) 
         // Edit the inline message with the new text
         const keyboard = new InlineKeyboard().url(
             'Edit',
-            `https://t.me/${ctx.me.username}?start=edit_${inlineMessageId}`
+            `https://t.me/${ctx.me.username}?start=${inlineMessageId}`
         )
         
         await ctx.api.raw.editMessageText({
@@ -52,8 +52,8 @@ bot.use(editQuestion.middleware())
 bot.command('start', async (ctx) => {
     const startParam = ctx.match
     
-    if (startParam && startParam.startsWith('edit_')) {
-        const inlineMessageId = startParam.substring(5)
+    if (startParam) {
+        const inlineMessageId = startParam
         
         // Check if this is a pending message (before chosen_inline_result was received)
         if (inlineMessageId === 'pending') {
@@ -97,7 +97,7 @@ bot.on('inline_query', async (ctx) => {
         },
         reply_markup: new InlineKeyboard().url(
             'Edit',
-            `https://t.me/${ctx.me.username}?start=edit_pending`
+            `https://t.me/${ctx.me.username}?start=pending`
         )
     }
     
@@ -115,7 +115,7 @@ bot.on('chosen_inline_result', async (ctx) => {
         try {
             const keyboard = new InlineKeyboard().url(
                 'Edit',
-                `https://t.me/${ctx.me.username}?start=edit_${inlineMessageId}`
+                `https://t.me/${ctx.me.username}?start=${inlineMessageId}`
             )
             
             await ctx.api.raw.editMessageReplyMarkup({
