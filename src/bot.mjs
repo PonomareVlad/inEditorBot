@@ -33,9 +33,9 @@ const editQuestion = new StatelessQuestion('edit', async (ctx, additionalState) 
         )
         
         await ctx.api.editMessageText(
+            inlineMessageId,
             newText,
             {
-                inline_message_id: inlineMessageId,
                 reply_markup: keyboard
             }
         )
@@ -121,10 +121,8 @@ bot.on('chosen_inline_result', async (ctx) => {
             )
             
             await ctx.api.editMessageReplyMarkup(
-                {
-                    inline_message_id: inlineMessageId,
-                    reply_markup: keyboard
-                }
+                inlineMessageId,
+                keyboard
             )
         } catch (error) {
             console.error('Error updating inline message keyboard:', error)
