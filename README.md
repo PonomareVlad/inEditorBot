@@ -1,11 +1,29 @@
-# [Telegram Bot](https://core.telegram.org/bots) Template for [Vercel](https://vercel.com)
+# Inline Editor Bot for [Telegram](https://core.telegram.org/bots)
 
-This template is built on the [grammY](https://grammy.dev), thanks to which it
-supports
+An inline mode Telegram bot that allows users to send editable messages in any chat. Users can update message content at any time via the bot's interface.
+
+This bot is built on [grammY](https://grammy.dev) and supports deployment to [Vercel](https://vercel.com) with
 both [Serverless (Node.js)](https://vercel.com/docs/functions/runtimes/node-js)
 and [Edge Runtime](https://vercel.com/docs/functions/runtimes/edge-runtime).
 
+## Features
+
+- **Inline Mode**: Send messages with user-provided text in any chat using inline queries
+- **Editable Messages**: Each message includes an "Edit" button to update its content
+- **Stateless Operation**: Uses the stateless-question plugin for efficient message editing without session storage
+- **Privacy-Friendly**: No need to store user conversations or maintain state
+
 ## How to use
+
+### Using the Bot
+
+1. **Start a conversation**: Send `/start` to the bot to see a welcome message
+2. **Use inline mode**: In any chat, type `@yourbotname` followed by your message text
+3. **Send the message**: Select the result to send an editable message to the chat
+4. **Edit the message**: Click the "Edit" button on the sent message to update its content
+5. **Provide new text**: Send your new text to the bot, and it will update the inline message
+
+### Deployment Options
 
 ### A. Click the `Deploy` button ...
 
@@ -37,6 +55,9 @@ and [connect the repository to your project on Vercel](https://vercel.com/new).
 
 ### Vercel deployment
 
+Before deploying, make sure to:
+1. Enable **Inline Mode** for your bot via [@BotFather](https://t.me/botfather) using the `/setinline` command
+
 When
 you [push a commit to a GitHub repository](https://vercel.com/docs/deployments/git/vercel-for-github#a-deployment-for-each-push),
 Vercel runs [build script](scripts/build.mjs) and assigns
@@ -53,6 +74,19 @@ view [runtime logs](https://vercel.com/docs/observability/runtime-logs)
 and [usage](https://vercel.com/docs/pricing/manage-and-optimize-usage#viewing-usage).
 
 ## About this template
+
+### How it Works
+
+1. **Inline Query Handler**: When a user types `@botname text` in any chat, the bot responds with an inline result containing the user's text and an "Edit" button
+2. **Chosen Inline Result**: When the user selects the result, the bot receives the `inline_message_id` and updates the button's URL with this ID
+3. **Start Parameter**: The "Edit" button opens the bot with a start parameter containing the `inline_message_id`
+4. **Stateless Question**: The bot uses the stateless-question plugin to ask for new text, encoding the `inline_message_id` in the question
+5. **Message Edit**: When the user provides new text, the bot edits the original inline message using the stored `inline_message_id`
+
+### Dependencies
+
+- [grammY](https://grammy.dev) - Modern Telegram Bot Framework
+- [@grammyjs/stateless-question](https://grammy.dev/plugins/stateless-question) - Plugin for asking questions without maintaining state
 
 ### Environment variables
 

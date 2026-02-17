@@ -16,7 +16,10 @@ const {
 const url = new URL('api/webhook', `https://${hostname}`)
 
 // Installing a webhook
-if (await bot.api.setWebhook(url.href, { secret_token })) {
+if (await bot.api.setWebhook(url.href, {
+    secret_token,
+    allowed_updates: ['message', 'inline_query', 'chosen_inline_result']
+})) {
 
     // Checking the webhook installation
     const { url } = await bot.api.getWebhookInfo()
